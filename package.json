@@ -1,0 +1,30 @@
+{
+  "name": "taray-taray-bomba",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:browser": "node tests/browser.mjs",
+    "map": "python gis/build.py",
+    "portable": "node tests/portable.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bangers": "^5.2.5",
+    "@fontsource/barlow": "^5.2.5",
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "lucide": "^0.545.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "playwright": "^1.55.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.7",
+    "vitest": "^3.2.4"
+  }
+}

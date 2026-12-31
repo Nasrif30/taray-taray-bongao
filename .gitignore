@@ -1,0 +1,13 @@
+node_modules/
+dist/
+gis/lib/
+.work/
+*.zip
+*.log
+__pycache__/
+test-results/
+/Taray-Taray-Bomba.html
+.vercel/
+.env
+.env.*
+!.env.example

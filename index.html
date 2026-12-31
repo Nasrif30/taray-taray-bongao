@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0e203e" />
+    <title>TARAY TARAY BOMBA — Walang Lisensya!</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fc3' d='M25 0 4 22h14L11 40l26-25H23z'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" as="image" href="./cover.png" />
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <main id="home">
+      <div class="top">
+        <div class="best"><i data-i="Trophy"></i> BEST SCORE <b id="best">0</b></div>
+        <div class="tools">
+          <button data-act="mute" title="Mute sound" aria-label="Mute sound"></button
+          ><button data-act="settings" title="Settings" aria-label="Settings">
+            <i data-i="Settings"></i></button
+          ><button data-act="screen" title="Full screen" aria-label="Full screen">
+            <i data-i="Maximize"></i>
+          </button>
+        </div>
+      </div>
+      <section class="intro">
+        <h1 aria-label="Taray Taray Bomba • Walang Lisensya!">
+          <svg viewBox="0 0 700 420" aria-hidden="true" class="logo">
+            <defs>
+              <linearGradient id="gold" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff683" />
+                <stop offset="38%" stop-color="#ffdf13" />
+                <stop offset="100%" stop-color="#ff9d03" />
+              </linearGradient>
+              <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.7" fill="#c94013" opacity=".26" />
+              </pattern>
+              <g
+                id="type"
+                text-anchor="middle"
+                font-family="Bangers"
+                stroke-linejoin="round"
+                paint-order="stroke"
+              >
+                <text x="354" y="156" font-size="155" textLength="582" lengthAdjust="spacingAndGlyphs">
+                  TARAY TARAY
+                </text>
+                <text x="348" y="330" font-size="230" textLength="621" lengthAdjust="spacingAndGlyphs">
+                  BOMBA
+                </text>
+              </g>
+            </defs>
+            <g transform="rotate(-5 350 200) skewX(-2)">
+              <path
+                d="M80 106 4 34l109 47L85 1l78 85M598 113l73-64-19 55 48-13-63 54"
+                stroke="#101933"
+                fill="#ffd62b"
+                stroke-width="7"
+                stroke-linejoin="round"
+              />
+              <use href="#type" x="-7" y="17" stroke="#0e1931" fill="#0e1931" stroke-width="26" />
+              <use href="#type" y="10" stroke="#0e1931" fill="#069dd7" stroke-width="22" />
+              <use href="#type" stroke="#0e1931" fill="#fff9e4" stroke-width="17" />
+              <text
+                x="348"
+                y="330"
+                font-family="Bangers"
+                font-size="230"
+                text-anchor="middle"
+                stroke-linejoin="round"
+                paint-order="stroke"
+                stroke="#0e1931"
+                stroke-width="17"
+                textLength="621"
+                lengthAdjust="spacingAndGlyphs"
+                fill="url(#gold)"
+              >
+                BOMBA
+              </text>
+              <text
+                x="348"
+                y="330"
+                font-family="Bangers"
+                font-size="230"
+                text-anchor="middle"
+                textLength="621"
+                lengthAdjust="spacingAndGlyphs"
+                fill="url(#dots)"
+              >
+                BOMBA
+              </text>
+              <g transform="rotate(1 340 350)">
+                <path
+                  d="M64 333 122 327 91 319 628 319 600 334 656 334 617 355 638 367 586 374 613 383 58 388 92 369 49 366 98 350Z"
+                  fill="#ed3028"
+                  stroke="#0e1931"
+                  stroke-width="8"
+                  stroke-linejoin="round"
+                />
+                <text
+                  x="348"
+                  y="377"
+                  text-anchor="middle"
+                  font-family="Bangers"
+                  font-size="62"
+                  letter-spacing="2.5"
+                  stroke="#8e201d"
+                  stroke-width="4"
+                  paint-order="stroke"
+                  fill="#fff9e8"
+                >
+                  WALANG LISENSYA!
+                </text>
+              </g>
+            </g>
+          </svg>
+        </h1>
+        <p class="tag">“₱95 ang gasolina, pero bomba pa rin.”</p>
+        <div class="actions">
+          <button id="start" class="gold" data-act="start">
+            <i data-i="Play"></i><span>Start Game</span><i data-i="chevrons-right"></i>
+          </button>
+          <div class="pair">
+            <button data-act="pipes"><i data-i="Wrench"></i>Garage</button
+            ><button data-act="help"><i data-i="Gamepad2"></i>How to play</button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <button data-act="credits"><i data-i="Info"></i> Credits</button
+        ><span><i data-i="map-pin"></i> Bongao, Tawi-Tawi</span>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <div class="top">
+        <div class="stat">
+          <small>Bomba score</small><b id="score"></b>
+          <div class="cash"><i data-i="Banknote"></i><strong id="cash"></strong></div>
+        </div>
+        <div class="goal"><span id="mode"></span><b id="goal"></b><small id="street"></small></div>
+        <div class="tools">
+          <button data-act="camera" title="Camera"><i data-i="Camera"></i></button
+          ><button data-act="pause" title="Pause"><i data-i="Pause"></i></button>
+        </div>
+      </div>
+      <div id="wanted"></div>
+      <div id="event"></div>
+      <div id="pop"></div>
+      <div id="say"></div>
+      <button id="interact" data-act="interact"></button>
+      <div class="nav">
+        <button data-act="map" title="Overhead map">
+          <canvas id="mini" width="384" height="384"></canvas></button
+        ><button class="route" data-act="gas"><i data-i="Fuel"></i><span id="route"></span></button>
+      </div>
+      <div class="meters">
+        <div class="rpm" id="rpm"></div>
+        <div class="read"><b id="speed"></b><small>KM/H</small><span id="heat"></span></div>
+        <div class="meter">
+          <i data-i="Fuel"></i>
+          <div><u id="fuel"></u></div>
+          <span id="liters"></span>
+        </div>
+        <div class="meter">
+          <i data-i="Wrench"></i>
+          <div><u id="health"></u></div>
+          <span id="hp"></span>
+        </div>
+        <small class="license">Walang Lisensya</small>
+      </div>
+      <div id="touch">
+        <div id="steer"><i data-i="chevron-left"></i><b></b><i data-i="chevron-right"></i></div>
+        <button data-act="horn" aria-label="Horn"><i data-i="Volume2"></i></button>
+        <button data-key="hand">Drift</button><button data-key="brake">Brake</button
+        ><button data-key="gas">Go</button>
+        <button data-key="bomba">Bomba!</button>
+      </div>
+      <div class="keys">
+        <kbd>W</kbd> Gas <kbd>S</kbd> Brake <kbd>A</kbd><kbd>D</kbd> Turn <kbd>B</kbd> Bomba
+        <kbd>H</kbd> Horn <kbd>C</kbd> View <kbd>Esc</kbd> Menu
+      </div>
+    </div>
+    <div id="over" hidden>
+      <canvas id="charts"></canvas>
+      <header><b>↑ N &nbsp; Bongao</b> Drag to pan • scroll to zoom</header>
+      <div class="tools">
+        <button data-act="zoom">+</button><button data-act="out">−</button
+        ><button data-act="map"><i data-i="X"></i></button>
+      </div>
+    </div>
+    <div id="shade" hidden><section id="panel"></section></div>
+    <a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+      >© OpenStreetMap contributors</a
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
